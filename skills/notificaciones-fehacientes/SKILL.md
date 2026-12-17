@@ -60,9 +60,9 @@ presupuesto a `https://app.notificacionesfehacientes.es/api/v1`. Cabecera `X-API
 ## 4. SDK oficiales (sin dependencias)
 
 ```bash
-# Python 3.10+
-pip install "git+https://github.com/NotificacionesFehacientes/nf-api#subdirectory=sdks/python"
-# Node 18+ y PHP 8.1+: instrucciones en https://github.com/NotificacionesFehacientes/nf-api
+pip install notificaciones-fehacientes          # Python 3.10+
+npm install notificaciones-fehacientes          # Node 18+
+composer require notificaciones-fehacientes/sdk # PHP 8.1+
 ```
 
 ```ts
