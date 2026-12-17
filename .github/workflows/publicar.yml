@@ -15,7 +15,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
       - run: npm install -g npm@latest && npm install --no-audit --no-fund && npm test
-      - run: npm publish --provenance --access public
+      # La primera versión se publica a mano: npm no crea paquetes nuevos con «trusted publishing».
+      - run: |
+          V=$(node -p "require('./package.json').version")
+          if ! npm view notificaciones-fehacientes version >/dev/null 2>&1; then
+            echo "::notice::El paquete aún no existe en npm: publica $V a mano"
+          elif npm view "notificaciones-fehacientes@$V" version 2>/dev/null | grep -q .; then
+            echo "::notice::npm ya tiene la $V"
+          else
+            npm publish --provenance --access public
+          fi
   pypi:
     runs-on: ubuntu-latest
     environment: pypi
