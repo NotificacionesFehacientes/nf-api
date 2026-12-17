@@ -22,7 +22,7 @@ test('enviar: codifica el PDF, manda la clave y usa la URL de envíos', async ()
     documento: { nombre: 'c.pdf', contenido: new TextEncoder().encode('%PDF-1.4') },
   })
   assert.equal(r.id, 'API-1')
-  assert.match(llamadas[0].url, /n8n\.cloud\/webhook\/nf\/api\/v1\/envios$/)
+  assert.match(llamadas[0].url, /app\.notificacionesfehacientes\.es\/api\/v1\/envios$/)
   assert.equal(llamadas[0].init.headers['X-API-Key'], 'k')
   const cuerpo = JSON.parse(llamadas[0].init.body)
   assert.equal(cuerpo.documento.base64, Buffer.from('%PDF-1.4').toString('base64'))

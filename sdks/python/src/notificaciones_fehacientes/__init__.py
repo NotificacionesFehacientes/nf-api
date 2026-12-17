@@ -15,9 +15,9 @@ from typing import Any, Optional, Union
 
 __all__ = ["NotificacionesFehacientes", "NfError", "verificar_webhook", "es_estado_final",
            "URL_ENVIOS", "URL_CONSULTA"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
-URL_ENVIOS = "https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1"
+URL_ENVIOS = "https://app.notificacionesfehacientes.es/api/v1"
 URL_CONSULTA = "https://app.notificacionesfehacientes.es/api/v1"
 ESTADOS_FINALES = frozenset({"entregado", "no_entregado", "sin_confirmacion", "anulado", "rechazado", "error"})
 

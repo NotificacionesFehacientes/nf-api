@@ -5,7 +5,7 @@
  */
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
-export const URL_ENVIOS = 'https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1'
+export const URL_ENVIOS = 'https://app.notificacionesfehacientes.es/api/v1'
 export const URL_CONSULTA = 'https://app.notificacionesfehacientes.es/api/v1'
 
 export type Producto = 'email' | 'sms' | 'postal' | 'testimonio'

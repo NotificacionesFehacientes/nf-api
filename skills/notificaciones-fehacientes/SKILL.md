@@ -36,7 +36,7 @@ llama a `POST /presupuesto` para saber los créditos exactos según las páginas
 3. Trata el webhook como aviso y `GET /envios/{id}` como fuente de verdad.
 4. Descarga las actas en PDF: `acta_entrega` y `acta_apertura` (email y SMS), `acta_envio` y `acta_final` (postal), `testimonio`.
 
-URLs: el envío va a `https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1/envios`; consulta, documentos y
+URLs: el envío va a `https://app.notificacionesfehacientes.es/api/v1/envios`; consulta, documentos y
 presupuesto a `https://app.notificacionesfehacientes.es/api/v1`. Cabecera `X-API-Key` en todas.
 
 ### Campos obligatorios por canal

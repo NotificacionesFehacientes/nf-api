@@ -4,7 +4,7 @@ set -euo pipefail
 PDF="$1"; DEST="$2"
 DOC=$(base64 -w0 "$PDF" 2>/dev/null || base64 -i "$PDF")   # Linux / macOS
 REF="ejemplo-$(date +%s)"
-curl -sS -X POST https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1/envios \
+curl -sS -X POST https://app.notificacionesfehacientes.es/api/v1/envios \
   -H "X-API-Key: $NF_API_KEY" -H "Content-Type: application/json" \
   --data-binary @- <<FIN
 {

@@ -10,7 +10,7 @@ namespace NotificacionesFehacientes;
  */
 final class Client
 {
-    public const URL_ENVIOS = 'https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1';
+    public const URL_ENVIOS = 'https://app.notificacionesfehacientes.es/api/v1';
     public const URL_CONSULTA = 'https://app.notificacionesfehacientes.es/api/v1';
     public const ESTADOS_FINALES = ['entregado', 'no_entregado', 'sin_confirmacion', 'anulado', 'rechazado', 'error'];
 
@@ -110,7 +110,7 @@ final class Client
     /** @param array<string,mixed>|null $cuerpo */
     private function peticion(string $metodo, string $url, ?array $cuerpo = null): string
     {
-        $cab = ['X-API-Key: ' . $this->apiKey, 'Accept: application/json', 'User-Agent: notificaciones-fehacientes-php/0.1.0'];
+        $cab = ['X-API-Key: ' . $this->apiKey, 'Accept: application/json', 'User-Agent: notificaciones-fehacientes-php/0.2.0'];
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_CUSTOMREQUEST => $metodo,
