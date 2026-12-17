@@ -23,7 +23,7 @@ Aún no están en npm, PyPI ni Packagist. Mientras tanto se instalan desde este 
 | Lenguaje | Instalar hoy | Carpeta |
 |---|---|---|
 | TypeScript / Node 18+ | `git clone` de este repo, `npm install && npm run build` en `sdks/typescript` y `npm install <ruta>/sdks/typescript` en tu proyecto | [`sdks/typescript`](sdks/typescript) |
-| Python 3.9+ | `pip install "git+https://github.com/NotificacionesFehacientes/nf-api#subdirectory=sdks/python"` | [`sdks/python`](sdks/python) |
+| Python 3.10+ | `pip install "git+https://github.com/NotificacionesFehacientes/nf-api#subdirectory=sdks/python"` | [`sdks/python`](sdks/python) |
 | PHP 8.1+ | Añade este repo como `vcs` en `repositories` de tu `composer.json` y `composer require notificaciones-fehacientes/sdk:dev-main` | [`sdks/php`](sdks/php) |
 
 ```ts

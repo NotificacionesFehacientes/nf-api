@@ -1,6 +1,6 @@
 # notificaciones-fehacientes (Python)
 
-SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España con acta sellada (eIDAS). Sin dependencias, Python 3.9+.
+SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España con acta sellada (eIDAS). Sin dependencias, Python 3.10+.
 
 ```python
 from notificaciones_fehacientes import NotificacionesFehacientes, verificar_webhook, NfError
