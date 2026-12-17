@@ -1,0 +1,923 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Notificaciones Fehacientes",
+    "version": "1.4.0",
+    "summary": "Envío de email certificado, SMS certificado, burofax postal y testimonio notarial con actas selladas.",
+    "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,10 por página adicional, testimonio notarial 6 créditos. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
+    "contact": {
+      "name": "Notificaciones Fehacientes",
+      "email": "clientes@notificacionesfehacientes.es",
+      "url": "https://www.notificacionesfehacientes.es/api"
+    },
+    "termsOfService": "https://www.notificacionesfehacientes.es/terminos-y-condiciones"
+  },
+  "externalDocs": {
+    "description": "Documentación completa",
+    "url": "https://www.notificacionesfehacientes.es/api/documentacion"
+  },
+  "servers": [
+    {
+      "url": "https://app.notificacionesfehacientes.es/api/v1",
+      "description": "Consulta, documentos y presupuesto"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Envíos"
+    },
+    {
+      "name": "Consulta"
+    },
+    {
+      "name": "Documentos"
+    }
+  ],
+  "paths": {
+    "/envios": {
+      "post": {
+        "tags": [
+          "Envíos"
+        ],
+        "operationId": "crearEnvio",
+        "summary": "Enviar email certificado, SMS certificado, burofax postal o testimonio notarial",
+        "description": "Crea un envío. Idempotente por referencia_cliente: repetir la misma referencia devuelve 200 con la respuesta original y \"duplicado\": true, sin cobrar otra vez. Los créditos se descuentan al aceptar y se devuelven si no se puede despachar.",
+        "servers": [
+          {
+            "url": "https://notificacionesfehacientes.app.n8n.cloud/webhook/nf/api/v1",
+            "description": "Envío"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvioRequest"
+              },
+              "examples": {
+                "email": {
+                  "summary": "Email certificado",
+                  "value": {
+                    "producto": "email",
+                    "referencia_cliente": "tu-id-interno-123",
+                    "remitente": {
+                      "nombre": "Nombre Apellidos",
+                      "email": "remitente@ejemplo.es"
+                    },
+                    "destinatario": {
+                      "nombre": "Nombre Apellidos",
+                      "email": "destinatario@ejemplo.es"
+                    },
+                    "documento": {
+                      "nombre": "carta.pdf",
+                      "base64": "JVBERi0xLjQK..."
+                    }
+                  }
+                },
+                "postal": {
+                  "summary": "Burofax postal",
+                  "value": {
+                    "producto": "postal",
+                    "referencia_cliente": "exp-2026-0042",
+                    "remitente": {
+                      "nombre": "Nombre Apellidos",
+                      "email": "remitente@ejemplo.es",
+                      "direccion": "Calle Mayor 1",
+                      "cp": "28001",
+                      "poblacion": "Madrid",
+                      "provincia": "Madrid"
+                    },
+                    "destinatario": {
+                      "nombre": "Nombre Apellidos",
+                      "direccion": {
+                        "tipo_via": "C",
+                        "via": "Alcalá",
+                        "numero": "10",
+                        "cp": "28014",
+                        "poblacion": "Madrid",
+                        "provincia": "Madrid",
+                        "pais": "ES"
+                      }
+                    },
+                    "documento": {
+                      "nombre": "requerimiento.pdf",
+                      "base64": "JVBERi0xLjQK..."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Envío aceptado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvioAceptado"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Duplicado: ya existía un envío con esa referencia_cliente; se devuelve la respuesta original",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvioAceptado"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clave ausente, inválida o desconocida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Clave revocada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "saldo_insuficiente: no hay créditos suficientes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "validacion: faltan campos o no son válidos (detalle en detalles)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Consulta"
+        ],
+        "operationId": "consultarPorReferencia",
+        "summary": "Consultar un envío por tu referencia_cliente",
+        "parameters": [
+          {
+            "name": "referencia_cliente",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado actual del envío",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envio"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "parametro_requerido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no_encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "limite_superado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/presupuesto": {
+      "post": {
+        "tags": [
+          "Envíos"
+        ],
+        "operationId": "calcularPresupuesto",
+        "summary": "Calcular el coste de un PDF por canal sin enviar ni cobrar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "documento"
+                ],
+                "properties": {
+                  "documento": {
+                    "type": "object",
+                    "required": [
+                      "base64"
+                    ],
+                    "properties": {
+                      "base64": {
+                        "type": "string",
+                        "contentEncoding": "base64",
+                        "description": "PDF en base64"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Créditos por canal",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Presupuesto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "documento_invalido: PDF dañado, cifrado o de más de 7 MB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clave ausente, inválida o desconocida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envios/{id}": {
+      "get": {
+        "tags": [
+          "Consulta"
+        ],
+        "operationId": "consultarEnvio",
+        "summary": "Consultar el estado de un envío por su id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "API-1793801572845-108200"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estado actual del envío",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envio"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "no_encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "limite_superado: más de 120 consultas por minuto (respeta Retry-After)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Clave ausente, inválida o desconocida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/envios/{id}/documentos/{tipo}": {
+      "get": {
+        "tags": [
+          "Documentos"
+        ],
+        "operationId": "descargarDocumento",
+        "summary": "Descargar un documento o acta en PDF",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "documento",
+                "acta_entrega",
+                "acta_apertura",
+                "acta_envio",
+                "acta_final",
+                "testimonio"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "El PDF tal como se emitió",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/pdf"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "documento_desconocido, documento_no_disponible o no_encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "cambioDeEstado": {
+      "post": {
+        "summary": "Aviso de cambio de estado de un envío",
+        "description": "POST JSON a tu URL https. Cabeceras: X-NF-Event, X-NF-Event-Id y X-NF-Signature: sha256=<hex> (HMAC-SHA256 del cuerpo exacto con tu secreto). Pasadas cada 30 minutos; responde 2xx. Reintentos con esperas de 1, 5, 15, 60, 240 y 720 minutos.",
+        "parameters": [
+          {
+            "name": "X-NF-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-NF-Event",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-NF-Event-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Webhook"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recibido (cualquier 2xx)"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Formato nfk_live_<8 hex>_<56 hex>. Se pide en clientes@notificacionesfehacientes.es."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          },
+          "detalles": {}
+        }
+      },
+      "Persona": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "razon_social": {
+            "type": "string"
+          },
+          "nif": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "telefono": {
+            "type": "string",
+            "description": "E.164, p. ej. +34600000000"
+          },
+          "tipo_persona": {
+            "type": "string",
+            "enum": [
+              "fisica",
+              "juridica"
+            ],
+            "default": "fisica"
+          }
+        }
+      },
+      "Remitente": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Persona"
+          },
+          {
+            "type": "object",
+            "required": [
+              "email"
+            ],
+            "description": "Obligatorio nombre o razon_social. En postal, también direccion, cp y poblacion.",
+            "properties": {
+              "direccion": {
+                "type": "string"
+              },
+              "cp": {
+                "type": "string"
+              },
+              "poblacion": {
+                "type": "string"
+              },
+              "provincia": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "Direccion": {
+        "type": "object",
+        "properties": {
+          "tipo_via": {
+            "type": "string"
+          },
+          "via": {
+            "type": "string"
+          },
+          "numero": {
+            "type": "string"
+          },
+          "piso": {
+            "type": "string"
+          },
+          "cp": {
+            "type": "string"
+          },
+          "poblacion": {
+            "type": "string"
+          },
+          "provincia": {
+            "type": "string"
+          },
+          "pais": {
+            "type": "string",
+            "default": "ES"
+          }
+        }
+      },
+      "Destinatario": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Persona"
+          },
+          {
+            "type": "object",
+            "description": "email: destinatario.email. sms: destinatario.telefono. postal: nombre o razon_social y direccion.via, .poblacion y .cp. testimonio: no hace falta.",
+            "properties": {
+              "direccion": {
+                "$ref": "#/components/schemas/Direccion"
+              }
+            }
+          }
+        ]
+      },
+      "EnvioRequest": {
+        "type": "object",
+        "required": [
+          "producto",
+          "referencia_cliente",
+          "remitente",
+          "documento"
+        ],
+        "properties": {
+          "producto": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms",
+              "postal",
+              "testimonio"
+            ]
+          },
+          "referencia_cliente": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Única en tu cuenta; da la idempotencia"
+          },
+          "remitente": {
+            "$ref": "#/components/schemas/Remitente"
+          },
+          "destinatario": {
+            "$ref": "#/components/schemas/Destinatario"
+          },
+          "documento": {
+            "type": "object",
+            "required": [
+              "nombre",
+              "base64"
+            ],
+            "properties": {
+              "nombre": {
+                "type": "string"
+              },
+              "base64": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "description": "PDF real; 10 MB máx. (7 MB y 100 páginas en postal)"
+              }
+            }
+          },
+          "observaciones": {
+            "type": "string"
+          }
+        }
+      },
+      "EnvioAceptado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "referencia_cliente": {
+            "type": "string"
+          },
+          "producto": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "creditos_consumidos": {
+            "type": "number"
+          },
+          "saldo_restante": {
+            "type": "number"
+          },
+          "documento_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "recibido_en": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duplicado": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Presupuesto": {
+        "type": "object",
+        "properties": {
+          "paginas": {
+            "type": "integer"
+          },
+          "tamano_bytes": {
+            "type": "integer"
+          },
+          "creditos": {
+            "type": "object",
+            "properties": {
+              "email": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "sms": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "postal": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "postal_desglose": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "base": {
+                "type": "number"
+              },
+              "paginas_extra": {
+                "type": "integer"
+              },
+              "creditos_extra": {
+                "type": "number"
+              }
+            }
+          },
+          "limites": {
+            "type": "object"
+          },
+          "notas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Documento": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "documento",
+              "acta_entrega",
+              "acta_apertura",
+              "acta_envio",
+              "acta_final",
+              "testimonio"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "generado_en": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Envio": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "referencia_cliente": {
+            "type": "string"
+          },
+          "producto": {
+            "type": "string",
+            "enum": [
+              "email",
+              "sms",
+              "postal",
+              "testimonio"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "recibido",
+              "aceptado",
+              "en_transito",
+              "entregado",
+              "no_entregado",
+              "sin_confirmacion",
+              "anulado",
+              "rechazado",
+              "error"
+            ]
+          },
+          "abierto": {
+            "type": "boolean"
+          },
+          "detalle_estado": {
+            "type": "string",
+            "description": "Solo postal"
+          },
+          "fechas": {
+            "type": "object",
+            "properties": {
+              "recibido_en": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "entregado_en": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "abierto_en": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "actualizado_en": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            }
+          },
+          "documentos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Documento"
+            }
+          },
+          "verificacion_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "Webhook": {
+        "type": "object",
+        "properties": {
+          "event": {
+            "type": "string",
+            "enum": [
+              "aceptado",
+              "en_transito",
+              "entregado",
+              "no_entregado",
+              "anulado",
+              "abierto",
+              "actualizado"
+            ]
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string"
+          },
+          "referencia_cliente": {
+            "type": "string"
+          },
+          "producto": {
+            "type": "string"
+          },
+          "estado_interno": {
+            "type": "string",
+            "description": "Informativo"
+          },
+          "notification_id": {
+            "type": "string"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "abierto_en": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "emitido_en": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "albaran": {
+            "type": "string"
+          },
+          "acta_envio_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

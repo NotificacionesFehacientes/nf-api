@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notificaciones-fehacientes"
+version = "0.1.0"
+description = "SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España, con actas selladas (eIDAS)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Notificaciones Fehacientes", email = "clientes@notificacionesfehacientes.es" }]
+keywords = ["burofax", "email certificado", "sms certificado", "notificacion fehaciente", "eidas", "certified email", "spain", "legaltech"]
+classifiers = ["Programming Language :: Python :: 3", "Natural Language :: Spanish", "Topic :: Communications :: Email", "Topic :: Office/Business"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.notificacionesfehacientes.es/api"
+Repository = "https://github.com/NotificacionesFehacientes/nf-api"
+Documentation = "https://www.notificacionesfehacientes.es/api/documentacion"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notificaciones_fehacientes"]

@@ -1,0 +1,35 @@
+{
+  "name": "notificaciones-fehacientes/sdk",
+  "description": "SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España, con actas selladas (eIDAS).",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "burofax",
+    "email certificado",
+    "sms certificado",
+    "notificacion fehaciente",
+    "eidas",
+    "spain",
+    "legaltech"
+  ],
+  "homepage": "https://www.notificacionesfehacientes.es/api",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "NotificacionesFehacientes\\": "sdks/php/src/"
+    }
+  },
+  "archive": {
+    "exclude": [
+      "/sdks/typescript",
+      "/sdks/python",
+      "/mcp",
+      "/openapi",
+      "/.github"
+    ]
+  }
+}

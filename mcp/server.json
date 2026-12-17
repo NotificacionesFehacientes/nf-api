@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "es.notificacionesfehacientes/nf",
+  "title": "Notificaciones Fehacientes",
+  "description": "Certified email, SMS and registered postal letters (burofax) in Spain with eIDAS-sealed evidence",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.notificacionesfehacientes.es/conector-claude",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.notificacionesfehacientes.es/api/mcp"
+    }
+  ]
+}

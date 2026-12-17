@@ -1,0 +1,21 @@
+{
+  "name": "notificaciones-fehacientes",
+  "version": "0.1.0",
+  "description": "SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España, con actas selladas (eIDAS) y webhooks firmados.",
+  "keywords": ["burofax", "email certificado", "sms certificado", "notificacion fehaciente", "eidas", "certified email", "registered mail", "spain", "legaltech"],
+  "homepage": "https://www.notificacionesfehacientes.es/api",
+  "repository": { "type": "git", "url": "git+https://github.com/NotificacionesFehacientes/nf-api.git", "directory": "sdks/typescript" },
+  "license": "MIT",
+  "author": "Notificaciones Fehacientes <clientes@notificacionesfehacientes.es>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/sdk.test.mjs"
+  },
+  "devDependencies": { "typescript": "^5", "@types/node": "^20" }
+}

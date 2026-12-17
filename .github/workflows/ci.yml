@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: sdks/typescript } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+  python:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { python: ['3.9', '3.12'] } }
+    defaults: { run: { working-directory: sdks/python } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '${{ matrix.python }}' }
+      - run: PYTHONPATH=src python -m unittest discover -s tests -v
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.1', extensions: curl }
+      - run: for f in sdks/php/src/*.php examples/webhook.php; do php -l "$f"; done
+      - run: php sdks/php/tests/prueba.php
+  openapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run openapi-spec-validator openapi/openapi.json

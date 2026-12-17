@@ -1,0 +1,28 @@
+# Publica en npm y PyPI al crear una etiqueta v* (p. ej. v0.1.0). Ambos con «trusted publishing»
+# (OIDC, sin tokens guardados) y procedencia firmada. Configurarlo antes en npmjs.com y pypi.org.
+name: Publicar
+on:
+  push:
+    tags: ['v*']
+permissions: { contents: read }
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, id-token: write }
+    defaults: { run: { working-directory: sdks/typescript } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
+      - run: npm install -g npm@latest && npm install --no-audit --no-fund && npm test
+      - run: npm publish --provenance --access public
+  pypi:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install build && python -m build sdks/python --outdir dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
