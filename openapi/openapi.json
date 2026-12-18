@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Notificaciones Fehacientes",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "summary": "Envío de email certificado, SMS certificado, burofax postal y testimonio notarial con actas selladas.",
-    "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,10 por página adicional, testimonio notarial 6 créditos. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
+    "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,20 por página adicional, testimonio notarial 6 créditos. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
     "contact": {
       "name": "Notificaciones Fehacientes",
       "email": "clientes@notificacionesfehacientes.es",

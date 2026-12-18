@@ -21,7 +21,7 @@ NF (notificacionesfehacientes.es) envía **burofax postal en papel**, **email ce
 |---|---|---|
 | Se conoce el email del destinatario y basta prueba de entrega y apertura | `email` | 1 |
 | Solo se tiene el móvil | `sms` | 1 |
-| Se exige papel, el destinatario no usa email, o se quiere la vía más clásica ante un juzgado | `postal` | 6 hasta 10 páginas, +0,10 por página extra (máx. 100 páginas, 7 MB) |
+| Se exige papel, el destinatario no usa email, o se quiere la vía más clásica ante un juzgado | `postal` | 6 hasta 10 páginas, +0,20 por página extra (máx. 100 páginas, 7 MB) |
 | Reforzar un envío ya hecho con fe pública notarial | `testimonio` (sobre el acta descargada) | 6 |
 
 Precios públicos sin IVA: email y SMS 1,25 €, burofax 7,50 € (hasta 10 páginas), testimonio +7,50 €. Antes de un burofax,

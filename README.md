@@ -13,7 +13,7 @@ en PDF y **webhooks firmados**.
 |---|---|---|
 | Email certificado | 1 | 1,25 € + IVA |
 | SMS certificado | 1 | 1,25 € + IVA |
-| Burofax postal | 6 hasta 10 páginas, +0,10 por página extra | 7,50 € + IVA |
+| Burofax postal | 6 hasta 10 páginas, +0,20 por página extra | 7,50 € + IVA |
 | Testimonio notarial | 6 | +7,50 € + IVA |
 
 ## SDK oficiales (sin dependencias)
