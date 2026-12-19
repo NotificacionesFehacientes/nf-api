@@ -1,6 +1,6 @@
 {
   "name": "notificaciones-fehacientes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SDK oficial de la API de Notificaciones Fehacientes: burofax postal, email certificado y SMS certificado en España, con actas selladas (eIDAS) y webhooks firmados.",
   "keywords": ["burofax", "email certificado", "sms certificado", "notificacion fehaciente", "eidas", "certified email", "registered mail", "spain", "legaltech"],
   "homepage": "https://www.notificacionesfehacientes.es/api",

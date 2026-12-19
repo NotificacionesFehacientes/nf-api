@@ -27,6 +27,8 @@ class Falso(BaseHTTPRequestHandler):
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
         RECIBIDO.append((self.path, self.headers.get("X-API-Key"), json.loads(self.rfile.read(n))))
+        if RECIBIDO[-1][2].get("referencia_cliente") == "rechazada":
+            return self._responder(200, {"error": "saldo_insuficiente", "mensaje": "Sin saldo", "duplicado": True})
         if self.path.endswith("/presupuesto"):
             return self._responder(402, {"error": "saldo_insuficiente", "mensaje": "Sin saldo"})
         self._responder(202, {"id": "API-1", "estado": "aceptado"})
@@ -60,6 +62,11 @@ class TestSdk(unittest.TestCase):
         self.assertEqual(ruta, "/api/v1/envios")
         self.assertEqual(clave, "k")
         self.assertEqual(cuerpo["documento"]["base64"], "JVBERi0xLjQ=")
+
+    def test_200_con_error(self):
+        with self.assertRaises(NfError) as c:
+            self.nf.enviar("email", "rechazada", {"email": "a@x.es"}, b"%PDF-1.4")
+        self.assertEqual((c.exception.status, c.exception.codigo, str(c.exception)), (402, "saldo_insuficiente", "Sin saldo"))
 
     def test_referencia_codificada(self):
         self.nf.consultar_por_referencia("a b/ñ")

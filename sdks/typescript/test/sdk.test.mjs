@@ -66,3 +66,12 @@ test('esEstadoFinal', () => {
   assert.equal(esEstadoFinal('entregado'), true)
   assert.equal(esEstadoFinal('en_transito'), false)
 })
+
+test('enviar: un 200 con error (duplicado rechazado) lanza NfError', async () => {
+  const { f } = falso([[200, { error: 'saldo_insuficiente', mensaje: 'Sin saldo', creditos_necesarios: 1, duplicado: true }]])
+  const nf = new NotificacionesFehacientes({ apiKey: 'k', fetch: f })
+  await assert.rejects(
+    nf.enviar({ producto: 'email', referencia_cliente: 'r', remitente: { email: 'a@x.es' }, documento: { nombre: 'c.pdf', base64: 'AAAA' } }),
+    (e) => e instanceof NfError && e.status === 402 && e.codigo === 'saldo_insuficiente' && e.message === 'Sin saldo',
+  )
+})

@@ -52,6 +52,10 @@ Todos los SDK traen `verificarWebhook` / `verificar_webhook` para comprobar la c
 - **Skill** [`skills/notificaciones-fehacientes`](skills/notificaciones-fehacientes/SKILL.md): enseña a Claude Code, Codex y otros
   agentes a integrar la API (canales, campos, trampas, cómo hablar del valor legal).
   `npx skills add NotificacionesFehacientes/nf-api --skill notificaciones-fehacientes`
+  (añade `-a cursor`, `-a codex`… para elegir agente, y `-g` para instalarla en todos tus proyectos).
+- **Plugin de Claude Code** (la misma skill): `/plugin marketplace add NotificacionesFehacientes/nf-api` y después
+  `/plugin install notificaciones-fehacientes@notificaciones-fehacientes`.
+- **Plugin de Cursor**: el repositorio incluye el manifiesto [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json).
 - **Servidor MCP** (sin programar): `https://app.notificacionesfehacientes.es/api/mcp`, en el directorio de conectores de Claude.
 
 ---

@@ -11,4 +11,6 @@ $envio = $nf->enviar('email', 'ref-1', ['nombre' => 'Ana', 'email' => 'ana@ejemp
 
 Métodos: `enviar`, `presupuesto`, `consultar`, `consultarPorReferencia`, `descargarDocumento`; estáticos `verificarWebhook` y `esEstadoFinal`. Los errores son `NfException` con `status`, `codigo`, `detalles` y `retryAfter`.
 
+Desde la 0.2.1, `enviar` lanza `NfException` también si la respuesta trae `error` con un 2xx (se repitió la referencia de un envío rechazado y no se ha enviado nada). Si tras recargar sigue ocurriendo, usa una `referencia_cliente` nueva.
+
 Documentación: https://www.notificacionesfehacientes.es/api/documentacion · Licencia MIT.

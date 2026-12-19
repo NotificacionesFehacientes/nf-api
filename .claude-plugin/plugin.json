@@ -1,0 +1,20 @@
+{
+  "name": "notificaciones-fehacientes",
+  "version": "0.2.1",
+  "description": "Integra burofax postal, email certificado y SMS certificado en España (acta sellada, eIDAS) con la API de Notificaciones Fehacientes.",
+  "author": {
+    "name": "Notificaciones Fehacientes",
+    "email": "clientes@notificacionesfehacientes.es"
+  },
+  "homepage": "https://www.notificacionesfehacientes.es/api",
+  "repository": "https://github.com/NotificacionesFehacientes/nf-api",
+  "license": "MIT",
+  "keywords": [
+    "burofax",
+    "email certificado",
+    "sms certificado",
+    "eidas",
+    "spain",
+    "legaltech"
+  ]
+}

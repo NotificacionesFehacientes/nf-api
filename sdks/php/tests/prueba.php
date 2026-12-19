@@ -19,3 +19,15 @@ comprobar(Client::esEstadoFinal('entregado') && !Client::esEstadoFinal('en_trans
 $nf = new Client('k', 'http://127.0.0.1:9', 'http://127.0.0.1:9', 3);
 try { $nf->consultar('x'); comprobar(false, 'error de red'); }
 catch (\NotificacionesFehacientes\NfException $e) { comprobar($e->codigo === 'red', 'error de red'); }
+
+// Un 200 con «error» (duplicado de un envío rechazado) no es un envío: servidor local de PHP.
+$router = tempnam(sys_get_temp_dir(), 'nf') . '.php';
+file_put_contents($router, '<?php header("Content-Type: application/json"); echo json_encode(["error" => "saldo_insuficiente", "mensaje" => "Sin saldo", "duplicado" => true]);');
+$srv = proc_open([PHP_BINARY, '-S', '127.0.0.1:8765', $router], [1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $tubos);
+for ($i = 0; $i < 50 && !($c = @fsockopen('127.0.0.1', 8765)); $i++) { usleep(100000); }
+$nf = new Client('k', 'http://127.0.0.1:8765', 'http://127.0.0.1:8765', 5);
+$codigo = null;
+try { $nf->enviar('email', 'ref-1', ['email' => 'a@x.es'], '%PDF-1.4'); }
+catch (\NotificacionesFehacientes\NfException $e) { $codigo = [$e->status, $e->codigo]; }
+finally { proc_terminate($srv); unlink($router); }
+comprobar($codigo === [402, 'saldo_insuficiente'], '200 con error lanza NfException');

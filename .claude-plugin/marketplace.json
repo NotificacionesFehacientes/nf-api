@@ -1,0 +1,15 @@
+{
+  "name": "notificaciones-fehacientes",
+  "description": "Plugin oficial de Notificaciones Fehacientes (NF)",
+  "owner": {
+    "name": "Notificaciones Fehacientes",
+    "email": "clientes@notificacionesfehacientes.es"
+  },
+  "plugins": [
+    {
+      "name": "notificaciones-fehacientes",
+      "source": "./",
+      "description": "Integra burofax postal, email certificado y SMS certificado en España (acta sellada, eIDAS) con la API de Notificaciones Fehacientes."
+    }
+  ]
+}

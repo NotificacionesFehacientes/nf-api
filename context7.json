@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Notificaciones Fehacientes API",
+  "description": "API, SDK (TypeScript, Python, PHP) y skill para enviar burofax, email y SMS certificados en España con acta sellada (eIDAS).",
+  "excludeFolders": [
+    "mcp",
+    ".github"
+  ],
+  "rules": [
+    "Repetir referencia_cliente no crea otro envío ni cobra dos veces: ante un fallo de red o un 5xx reintenta con la misma.",
+    "Un POST /envios que responda 2xx con el campo error no ha enviado nada: trátalo como fallo.",
+    "Verifica X-NF-Signature (HMAC-SHA256) sobre el cuerpo exacto recibido, nunca sobre el JSON re-serializado.",
+    "Antes de un burofax calcula los créditos con POST /presupuesto: dependen del número de páginas.",
+    "Di que el envío se admite como prueba; no afirmes que tiene la misma validez que el burofax ni que es un servicio cualificado de entrega."
+  ]
+}

@@ -113,13 +113,20 @@ export class NotificacionesFehacientes {
     this.timeout = op.timeout ?? 60_000
   }
 
-  /** Envía email, SMS, burofax postal o testimonio. Repetir con la misma referencia no cobra dos veces. */
+  /**
+   * Envía email, SMS, burofax postal o testimonio. Repetir con la misma referencia no cobra dos veces.
+   * Lanza NfError también si un 2xx trae `error` (duplicado de un envío rechazado): no se ha enviado nada.
+   */
   async enviar(envio: NuevoEnvio): Promise<EnvioAceptado> {
     const { contenido, base64, nombre } = envio.documento
     const b64 = base64 ?? (contenido ? Buffer.from(contenido).toString('base64') : undefined)
     if (!b64) throw new Error('documento: indica contenido (bytes del PDF) o base64')
     const cuerpo = { ...envio, documento: { nombre, base64: b64 } }
-    return this.json<EnvioAceptado>('POST', `${this.urlEnvios}/envios`, cuerpo)
+    const r = await this.json<EnvioAceptado & { error?: string; mensaje?: string }>('POST', `${this.urlEnvios}/envios`, cuerpo)
+    if (r.error) {
+      throw new NfError(r.error === 'saldo_insuficiente' ? 402 : 200, r.error, r.mensaje ?? 'Envío rechazado: no se ha enviado nada')
+    }
+    return r
   }
 
   /** Créditos que costaría un PDF por cada canal. No guarda ni cobra nada. */
