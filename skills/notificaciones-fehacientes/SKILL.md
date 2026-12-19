@@ -50,7 +50,7 @@ presupuesto a `https://app.notificacionesfehacientes.es/api/v1`. Cabecera `X-API
 
 - **Idempotencia:** repetir un `POST` con la misma `referencia_cliente` devuelve `200` con `"duplicado": true` y no cobra.
   Ante un fallo de red o un 5xx, reintenta con la **misma** referencia.
-- **Tras un `402 saldo_insuficiente`** la referencia queda registrada: después de recargar, usa una referencia **nueva**.
+- **Tras un `402 saldo_insuficiente`** la referencia queda registrada: después de recargar, repite con la **misma** referencia (si ya lo reenviaste con otra, no repitas la original).
   Si un `200` trae el campo `error`, no se ha enviado nada (los SDK 0.2.1 o posteriores lanzan error).
 - **Firma del webhook:** calcula el HMAC sobre el cuerpo **tal como llega** (bytes), nunca sobre el JSON re-serializado.
 - **Consultas:** máximo 120 por minuto por clave; respeta `Retry-After` en un `429`.

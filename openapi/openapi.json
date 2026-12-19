@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Notificaciones Fehacientes",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "summary": "Envío de email certificado, SMS certificado, burofax postal y testimonio notarial con actas selladas.",
     "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,20 por página adicional, testimonio notarial 6 créditos. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
     "contact": {
@@ -46,7 +46,7 @@
         ],
         "operationId": "crearEnvio",
         "summary": "Enviar email certificado, SMS certificado, burofax postal o testimonio notarial",
-        "description": "Crea un envío. Idempotente por referencia_cliente: repetir la misma referencia devuelve 200 con la respuesta original y \"duplicado\": true, sin cobrar otra vez. Los créditos se descuentan al aceptar y se devuelven si no se puede despachar. Si el envío quedó en error, repetir la misma referencia lo vuelve a intentar.",
+        "description": "Crea un envío. Idempotente por referencia_cliente: repetir la misma referencia devuelve 200 con la respuesta original y \"duplicado\": true, sin cobrar otra vez. Los créditos se descuentan al aceptar y se devuelven si no se puede despachar. Si el envío quedó en error o se rechazó por saldo, repetir la misma referencia lo vuelve a intentar.",
         "servers": [
           {
             "url": "https://app.notificacionesfehacientes.es/api/v1",
