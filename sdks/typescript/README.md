@@ -11,4 +11,6 @@ Métodos: `enviar`, `presupuesto`, `consultar`, `consultarPorReferencia`, `desca
 
 Desde la 0.2.1, `enviar` lanza `NfError` también si la respuesta trae `error` con un 2xx (se repitió la referencia de un envío rechazado y no se ha enviado nada). Si tras recargar sigue ocurriendo, usa una `referencia_cliente` nueva.
 
+**Entorno de pruebas:** con una clave `nfk_test_` todo es simulado: no se envía ni se cobra nada. Elige el resultado con `simular: 'no_entregado'` en `enviar` (desde la 0.3.0).
+
 Documentación: https://www.notificacionesfehacientes.es/api/documentacion · Licencia MIT.

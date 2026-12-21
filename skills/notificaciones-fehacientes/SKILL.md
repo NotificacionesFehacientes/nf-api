@@ -13,6 +13,9 @@ NF (notificacionesfehacientes.es) envía **burofax postal en papel**, **email ce
 - Documentación completa: https://www.notificacionesfehacientes.es/api/documentacion (Markdown: `/api/documentacion.md`)
 - OpenAPI 3.1: https://www.notificacionesfehacientes.es/api/openapi.json
 - Clave de API: se pide en clientes@notificacionesfehacientes.es; se paga con créditos prepago del portal (app.notificacionesfehacientes.es).
+- Pruebas: con una clave `nfk_test_` (se pide en el mismo correo, sin cuenta) todo es simulado: no se envía ni se cobra nada y las actas no tienen
+  validez legal. El campo opcional `simular` del `POST /envios` elige el resultado (`entregado`, `abierto`, `no_entregado`, `sin_saldo`, `error`…).
+  Con una clave `nfk_live_` cada envío es real, y `simular` devuelve `422`.
 - Sin programar: el conector de NF está en el directorio de conectores de Claude (servidor MCP `https://app.notificacionesfehacientes.es/api/mcp`).
 
 ## 1. Elegir el canal
@@ -30,7 +33,7 @@ llama a `POST /presupuesto` para saber los créditos exactos según las páginas
 ## 2. Flujo de integración
 
 1. `POST /envios` con `producto`, `referencia_cliente` (única, hasta 120 caracteres), `remitente`, `destinatario` y el PDF en base64.
-   Respuesta `202` con el `id` (`API-…`). Guárdalo.
+   Respuesta `202` con el `id` (`API-…`; en pruebas, `TEST-…`). Guárdalo.
 2. Recibe webhooks (`aceptado`, `en_transito`, `entregado`, `no_entregado`, `anulado`, `abierto`) firmados con
    `X-NF-Signature: sha256=HMAC(secreto, cuerpo exacto)`. Llegan en pasadas cada 30 minutos.
 3. Trata el webhook como aviso y `GET /envios/{id}` como fuente de verdad.

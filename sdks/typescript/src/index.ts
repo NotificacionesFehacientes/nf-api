@@ -15,6 +15,11 @@ export type Estado =
   | 'recibido' | 'aceptado' | 'en_transito' | 'entregado' | 'no_entregado'
   | 'sin_confirmacion' | 'anulado' | 'rechazado' | 'error'
 
+/** Resultados que admite el entorno de pruebas; no todos valen para cada producto. */
+export type Simular =
+  | 'entregado' | 'abierto' | 'no_entregado' | 'sin_confirmacion' | 'en_transito'
+  | 'anulado' | 'aceptado' | 'sin_saldo' | 'error'
+
 export interface Direccion {
   tipo_via?: string; via?: string; numero?: string; piso?: string
   cp?: string; poblacion?: string; provincia?: string; pais?: string
@@ -42,22 +47,28 @@ export interface NuevoEnvio {
   /** El PDF: como Buffer/Uint8Array, o ya en base64. */
   documento: { nombre: string; contenido?: Uint8Array; base64?: string }
   observaciones?: string
+  /** Solo con una clave de pruebas (nfk_test_…): resultado que se simula. Con una clave real la API devuelve 422. */
+  simular?: Simular
 }
 
 export interface EnvioAceptado {
   id: string; referencia_cliente: string; producto: Producto; estado: Estado
   creditos_consumidos: number; saldo_restante: number
   documento_url?: string; recibido_en: string; duplicado?: boolean
+  /** true en el entorno de pruebas. */
+  prueba?: boolean
 }
 
-export interface DocumentoEnvio { tipo: TipoDocumento; url: string; bytes: number; generado_en: string }
+export interface DocumentoEnvio { tipo: TipoDocumento; url: string; bytes: number | null; generado_en: string }
 
 export interface Envio {
   id: string; referencia_cliente: string; producto: Producto; estado: Estado
   abierto: boolean
   fechas: { recibido_en: string; entregado_en: string | null; abierto_en: string | null; actualizado_en: string }
   documentos: DocumentoEnvio[]
-  verificacion_url?: string
+  verificacion_url?: string | null
+  /** true en el entorno de pruebas. */
+  prueba?: boolean
   detalle_estado?: string
 }
 

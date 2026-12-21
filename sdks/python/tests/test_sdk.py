@@ -62,6 +62,11 @@ class TestSdk(unittest.TestCase):
         self.assertEqual(ruta, "/api/v1/envios")
         self.assertEqual(clave, "k")
         self.assertEqual(cuerpo["documento"]["base64"], "JVBERi0xLjQ=")
+        self.assertNotIn("simular", cuerpo)
+
+    def test_simular(self):
+        self.nf.enviar("sms", "ref-2", {"email": "a@x.es"}, b"%PDF-1.4", simular="no_entregado")
+        self.assertEqual(RECIBIDO[-1][2]["simular"], "no_entregado")
 
     def test_200_con_error(self):
         with self.assertRaises(NfError) as c:

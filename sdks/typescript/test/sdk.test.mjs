@@ -29,6 +29,17 @@ test('enviar: codifica el PDF, manda la clave y usa la URL de envíos', async ()
   assert.equal(cuerpo.documento.contenido, undefined)
 })
 
+test('enviar: simular llega a la API', async () => {
+  const { f, llamadas } = falso([[202, { id: 'TEST-1', estado: 'aceptado', prueba: true }]])
+  const nf = new NotificacionesFehacientes({ apiKey: 'nfk_test_x', fetch: f })
+  const r = await nf.enviar({
+    producto: 'sms', referencia_cliente: 'r', remitente: { nombre: 'A', email: 'a@x.es' }, destinatario: { telefono: '+34600000000' },
+    documento: { nombre: 'c.pdf', base64: 'JVBERi0=' }, simular: 'no_entregado',
+  })
+  assert.equal(r.prueba, true)
+  assert.equal(JSON.parse(llamadas[0].init.body).simular, 'no_entregado')
+})
+
 test('consultarPorReferencia codifica la referencia', async () => {
   const { f, llamadas } = falso([[200, { id: 'API-1', estado: 'entregado' }]])
   const nf = new NotificacionesFehacientes({ apiKey: 'k', fetch: f })

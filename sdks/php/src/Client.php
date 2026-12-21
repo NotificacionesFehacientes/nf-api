@@ -34,6 +34,7 @@ final class Client
      * Envía email, sms, postal o testimonio. $pdf: contenido binario del PDF.
      * Repetir con la misma referencia_cliente no crea otro envío ni cobra dos veces.
      * Lanza NfException también si un 2xx trae «error» (duplicado de un envío rechazado): no se ha enviado nada.
+     * $simular solo vale con una clave de pruebas (nfk_test_…): resultado que se simula, p. ej. 'no_entregado'.
      *
      * @param array<string,mixed> $remitente
      * @param array<string,mixed>|null $destinatario
@@ -47,6 +48,7 @@ final class Client
         string $nombreDocumento = 'documento.pdf',
         ?array $destinatario = null,
         ?string $observaciones = null,
+        ?string $simular = null,
     ): array {
         $cuerpo = [
             'producto' => $producto,
@@ -59,6 +61,9 @@ final class Client
         }
         if ($observaciones !== null && $observaciones !== '') {
             $cuerpo['observaciones'] = $observaciones;
+        }
+        if ($simular !== null) {
+            $cuerpo['simular'] = $simular;
         }
         $r = $this->json('POST', $this->urlEnvios . '/envios', $cuerpo);
         if (!empty($r['error'])) {
@@ -119,7 +124,7 @@ final class Client
     /** @param array<string,mixed>|null $cuerpo */
     private function peticion(string $metodo, string $url, ?array $cuerpo = null): string
     {
-        $cab = ['X-API-Key: ' . $this->apiKey, 'Accept: application/json', 'User-Agent: notificaciones-fehacientes-php/0.2.1'];
+        $cab = ['X-API-Key: ' . $this->apiKey, 'Accept: application/json', 'User-Agent: notificaciones-fehacientes-php/0.3.0'];
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_CUSTOMREQUEST => $metodo,

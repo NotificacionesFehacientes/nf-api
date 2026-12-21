@@ -1,6 +1,6 @@
 {
   "name": "notificaciones-fehacientes",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Integra burofax postal, email certificado y SMS certificado en España (acta sellada, eIDAS) con la API de Notificaciones Fehacientes.",
   "author": {
     "name": "Notificaciones Fehacientes",

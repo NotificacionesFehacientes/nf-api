@@ -7,6 +7,7 @@
     ".github"
   ],
   "rules": [
+    "Para probar usa una clave nfk_test_ (todo simulado, sin cobro) y el campo simular para elegir el resultado; quita simular con una clave nfk_live_ o la API devuelve 422.",
     "Repetir referencia_cliente no crea otro envío ni cobra dos veces: ante un fallo de red o un 5xx reintenta con la misma.",
     "Un POST /envios que responda 2xx con el campo error no ha enviado nada: trátalo como fallo.",
     "Verifica X-NF-Signature (HMAC-SHA256) sobre el cuerpo exacto recibido, nunca sobre el JSON re-serializado.",

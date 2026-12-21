@@ -8,6 +8,8 @@ en PDF y **webhooks firmados**.
 - Documentación: https://www.notificacionesfehacientes.es/api/documentacion
 - OpenAPI 3.1: [`openapi/openapi.json`](openapi/openapi.json) (copia de https://www.notificacionesfehacientes.es/api/openapi.json)
 - Clave de API: clientes@notificacionesfehacientes.es
+- **Entorno de pruebas gratuito:** pide una clave `nfk_test_`. Simula envíos, estados, webhooks y actas de ejemplo, sin enviar ni cobrar nada
+  ([cómo funciona](https://www.notificacionesfehacientes.es/api/documentacion#pruebas)).
 
 | Producto | Créditos | Precio público |
 |---|---|---|
@@ -62,6 +64,6 @@ Todos los SDK traen `verificarWebhook` / `verificar_webhook` para comprobar la c
 
 **English.** Official SDKs (TypeScript, Python, PHP), examples and an agent skill for the Notificaciones Fehacientes API:
 send registered postal letters (Spanish *burofax*), certified email and certified SMS in Spain with eIDAS-sealed delivery
-evidence and HMAC-signed webhooks. From €1.25 + VAT per message.
+evidence and HMAC-signed webhooks. Free sandbox with `nfk_test_` keys. From €1.25 + VAT per message.
 
 Licencia MIT.

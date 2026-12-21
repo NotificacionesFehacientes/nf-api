@@ -15,7 +15,7 @@ from typing import Any, Optional, Union
 
 __all__ = ["NotificacionesFehacientes", "NfError", "verificar_webhook", "es_estado_final",
            "URL_ENVIOS", "URL_CONSULTA"]
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
 URL_ENVIOS = "https://app.notificacionesfehacientes.es/api/v1"
 URL_CONSULTA = "https://app.notificacionesfehacientes.es/api/v1"
@@ -49,11 +49,12 @@ class NotificacionesFehacientes:
     # -- Envío -------------------------------------------------------------
     def enviar(self, producto: str, referencia_cliente: str, remitente: dict, documento: Union[bytes, str],
                nombre_documento: str = "documento.pdf", destinatario: Optional[dict] = None,
-               observaciones: Optional[str] = None) -> dict:
+               observaciones: Optional[str] = None, simular: Optional[str] = None) -> dict:
         """Envía email, sms, postal o testimonio. ``documento``: bytes del PDF, o ruta a un fichero.
 
         Repetir la llamada con la misma ``referencia_cliente`` no crea otro envío ni cobra dos veces.
         Lanza ``NfError`` también si un 2xx trae ``error`` (duplicado de un envío rechazado): no se ha enviado nada.
+        ``simular`` solo vale con una clave de pruebas (nfk_test_…): resultado que se simula, p. ej. ``"no_entregado"``.
         """
         cuerpo: dict = {
             "producto": producto,
@@ -65,6 +66,8 @@ class NotificacionesFehacientes:
             cuerpo["destinatario"] = destinatario
         if observaciones:
             cuerpo["observaciones"] = observaciones
+        if simular is not None:
+            cuerpo["simular"] = simular
         r = self._json("POST", f"{self.url_envios}/envios", cuerpo)
         if r.get("error"):
             raise NfError(402 if r["error"] == "saldo_insuficiente" else 200, r["error"],

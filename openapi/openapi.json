@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API de Notificaciones Fehacientes",
-    "version": "1.5.2",
+    "version": "1.6.0",
     "summary": "Envío de email certificado, SMS certificado, burofax postal y testimonio notarial con actas selladas.",
-    "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,20 por página adicional, testimonio notarial 6 créditos. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
+    "description": "API REST de Notificaciones Fehacientes (NF, España). Envía email certificado, SMS certificado, burofax postal en papel con acuse de recibo y testimonio notarial desde tu software; consulta el estado, descarga las actas en PDF con sello electrónico cualificado (eIDAS) y recibe webhooks firmados con HMAC-SHA256. Prepago en créditos: email y SMS 1 crédito (1,25 € + IVA), burofax postal 6 créditos hasta 10 páginas (7,50 € + IVA) y +0,20 por página adicional, testimonio notarial 6 créditos. Entorno de pruebas gratuito con claves nfk_test_: todo es simulado, sin envíos ni cobros. La clave se pide en clientes@notificacionesfehacientes.es. Documentación: https://www.notificacionesfehacientes.es/api/documentacion",
     "contact": {
       "name": "Notificaciones Fehacientes",
       "email": "clientes@notificacionesfehacientes.es",
@@ -177,7 +177,7 @@
             }
           },
           "429": {
-            "description": "limite_superado: más de 120 peticiones por minuto con la misma clave; respeta Retry-After",
+            "description": "limite_superado: más de 120 peticiones por minuto con la misma clave; respeta Retry-After. En pruebas, también más de 500 envíos en 24 horas",
             "content": {
               "application/json": {
                 "schema": {
@@ -504,7 +504,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-API-Key",
-        "description": "Formato nfk_live_<8 hex>_<56 hex>. Se pide en clientes@notificacionesfehacientes.es."
+        "description": "nfk_live_<8 hex>_<56 hex> para envíos reales, o nfk_test_… para el entorno de pruebas (todo simulado, sin cobro). Se piden en clientes@notificacionesfehacientes.es."
       }
     },
     "schemas": {
@@ -675,6 +675,21 @@
           },
           "observaciones": {
             "type": "string"
+          },
+          "simular": {
+            "type": "string",
+            "enum": [
+              "entregado",
+              "abierto",
+              "no_entregado",
+              "sin_confirmacion",
+              "en_transito",
+              "anulado",
+              "aceptado",
+              "sin_saldo",
+              "error"
+            ],
+            "description": "Solo con clave nfk_test_: resultado que se simula (por defecto, entregado). email: entregado, abierto, aceptado. sms: además no_entregado y sin_confirmacion. postal: entregado, no_entregado, en_transito, anulado, aceptado. testimonio: entregado, aceptado. En todos: sin_saldo y error. Con una clave real devuelve 422."
           }
         }
       },
@@ -709,6 +724,10 @@
           },
           "duplicado": {
             "type": "boolean"
+          },
+          "prueba": {
+            "type": "boolean",
+            "description": "true solo en el entorno de pruebas"
           }
         }
       },
@@ -791,7 +810,10 @@
             "format": "uri"
           },
           "bytes": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "generado_en": {
             "type": "string",
@@ -878,8 +900,15 @@
             }
           },
           "verificacion_url": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
+          },
+          "prueba": {
+            "type": "boolean",
+            "description": "true solo en el entorno de pruebas"
           }
         }
       },
@@ -935,6 +964,10 @@
           "acta_envio_url": {
             "type": "string",
             "format": "uri"
+          },
+          "prueba": {
+            "type": "boolean",
+            "description": "true solo en el entorno de pruebas"
           }
         }
       }
